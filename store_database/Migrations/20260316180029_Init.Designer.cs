@@ -11,7 +11,7 @@ using store_database;
 namespace store_database.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20260314081508_Init")]
+    [Migration("20260316180029_Init")]
     partial class Init
     {
         /// <inheritdoc />

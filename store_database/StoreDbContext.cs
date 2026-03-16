@@ -25,7 +25,7 @@ namespace store_database
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseSqlServer(@"Data Source=SUNWI\SQLEXPRESS;Integrated Security=True;Connect Timeout=5;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=5");
+            optionsBuilder.UseSqlServer(@"Data Source=SUNWI\SQLEXPRESS;Initial Catalog = StoreDB; Integrated Security=True;Connect Timeout=5;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=5");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -126,6 +126,17 @@ namespace store_database
             modelBuilder.Entity<Product>().
                 HasMany(pr => pr.Stores).
                 WithMany(s => s.Products);
+
+
+
+            modelBuilder.SeedCountries();
+            modelBuilder.SeedPositions();
+            modelBuilder.SeedCities();
+            modelBuilder.SeedCategories();
+            modelBuilder.SeedStores();
+            modelBuilder.SeedProducts();
+            modelBuilder.SeedWorkers();
+
         }
 
     }

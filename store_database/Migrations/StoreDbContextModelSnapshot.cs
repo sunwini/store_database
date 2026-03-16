@@ -52,6 +52,23 @@ namespace store_database.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            NAME = "Bakery"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            NAME = "Fresh produce"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            NAME = "Dairy"
+                        });
                 });
 
             modelBuilder.Entity("store_database.Models.City", b =>
@@ -75,6 +92,26 @@ namespace store_database.Migrations
                     b.HasIndex("CountryID");
 
                     b.ToTable("Cities");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            CountryID = 1,
+                            NAME = "Ternopil"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            CountryID = 2,
+                            NAME = "Warsaw"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            CountryID = 3,
+                            NAME = "Rostock"
+                        });
                 });
 
             modelBuilder.Entity("store_database.Models.Country", b =>
@@ -93,6 +130,23 @@ namespace store_database.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Countries");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            NAME = "Ukraine"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            NAME = "Poland"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            NAME = "Germany"
+                        });
                 });
 
             modelBuilder.Entity("store_database.Models.Position", b =>
@@ -111,6 +165,23 @@ namespace store_database.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Positions");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            NAME = "Manager"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            NAME = "Crew member"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            NAME = "Instructor"
+                        });
                 });
 
             modelBuilder.Entity("store_database.Models.Product", b =>
@@ -146,6 +217,38 @@ namespace store_database.Migrations
                     b.HasIndex("CategoryID");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            CategoryID = 2,
+                            DISCOUNT = 0f,
+                            IS_IN_STOCK = true,
+                            NAME = "Banana",
+                            PRICE = 10m,
+                            QUANTITY = 10
+                        },
+                        new
+                        {
+                            ID = 2,
+                            CategoryID = 3,
+                            DISCOUNT = 5f,
+                            IS_IN_STOCK = true,
+                            NAME = "Yoghurt",
+                            PRICE = 25m,
+                            QUANTITY = 30
+                        },
+                        new
+                        {
+                            ID = 3,
+                            CategoryID = 1,
+                            DISCOUNT = 0f,
+                            IS_IN_STOCK = false,
+                            NAME = "Bread",
+                            PRICE = 15m,
+                            QUANTITY = 0
+                        });
                 });
 
             modelBuilder.Entity("store_database.Models.Store", b =>
@@ -177,6 +280,32 @@ namespace store_database.Migrations
                     b.HasIndex("CityID");
 
                     b.ToTable("Stores");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            ADDRESS = "L'vivs'ka 2",
+                            CityID = 1,
+                            NAME = "Simi",
+                            PARKING_AREA = 5
+                        },
+                        new
+                        {
+                            ID = 2,
+                            ADDRESS = "Komitetu Obrony Robotnikow 45",
+                            CityID = 2,
+                            NAME = "Zhabka",
+                            PARKING_AREA = 2
+                        },
+                        new
+                        {
+                            ID = 3,
+                            ADDRESS = "Doberaner 144",
+                            CityID = 3,
+                            NAME = "LIDL",
+                            PARKING_AREA = 3
+                        });
                 });
 
             modelBuilder.Entity("store_database.Models.Worker", b =>
@@ -223,6 +352,41 @@ namespace store_database.Migrations
                     b.HasIndex("StoreID");
 
                     b.ToTable("Workers");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            EMAIL = "oksanatkachuk@gmail.com",
+                            FIRST_NAME = "Oksana",
+                            LAST_NAME = "Tkachuk",
+                            PHONE_NUMBER = "+380974563212",
+                            PositionID = 2,
+                            SALARY = 18000m,
+                            StoreID = 1
+                        },
+                        new
+                        {
+                            ID = 2,
+                            EMAIL = "nowakmaria@gmail.com",
+                            FIRST_NAME = "Maria",
+                            LAST_NAME = "Nowak",
+                            PHONE_NUMBER = "+48567983021",
+                            PositionID = 3,
+                            SALARY = 20000m,
+                            StoreID = 2
+                        },
+                        new
+                        {
+                            ID = 3,
+                            EMAIL = "weberleo@gmail.com",
+                            FIRST_NAME = "Leonie",
+                            LAST_NAME = "Weber",
+                            PHONE_NUMBER = "+493012763492",
+                            PositionID = 1,
+                            SALARY = 24000m,
+                            StoreID = 3
+                        });
                 });
 
             modelBuilder.Entity("ProductStore", b =>
